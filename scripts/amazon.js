@@ -34,6 +34,7 @@
 //   },
 //   priceCents: 1899
 // }];
+import {cart} from '../data/cart.js';  //We use ../ to move out of the current folder and thhhen type the file part to find the import 
 
 let productsHTML = '';
 
@@ -100,6 +101,8 @@ document.querySelectorAll('.js-addtocart-listener')
       const productId = button.dataset.productId;
 
       let matchingItem;
+
+      //Variable cart cannot be used unless you import from cart.js
 
       cart.forEach((item) => {
         if (productId === item.productId) {
