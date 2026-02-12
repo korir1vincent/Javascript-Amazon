@@ -34,7 +34,7 @@
 //   },
 //   priceCents: 1899
 // }];
-import {cart} from '../data/cart.js';  //We use ../ to move out of the current folder and thhhen type the file part to find the import 
+import {cart, addToCart} from '../data/cart.js';  //We use ../ to move out of the current folder and thhhen type the file part to find the import. We can import multiple files.  Can also be written as (import * as cartModule from (../data/cart.js))
 import {products} from '../data/products.js';
 
 let productsHTML = '';
@@ -96,42 +96,28 @@ console.log(productsHTML);
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-document.querySelectorAll('.js-addtocart-listener')
-  .forEach((button) => {
-    button.addEventListener('click', () => {
-      const productId = button.dataset.productId;
+function updateCartQuantity () {
+  let cartQuantity = 0;
 
-      let matchingItem;
-
-      //Variable cart cannot be used unless you import from cart.js
-
-      cart.forEach((item) => {
-        if (productId === item.productId) {
-          matchingItem = item;
-
-        }
-
-      });
-
-      if (matchingItem) {
-        matchingItem.quantity += 1;
-      } else {
-        cart.push({
-        productId: productId,
-        quantity: 1
-      });
-
-      }
-      let cartQuantity = 0;
-
-      cart.forEach((item) => {
-        cartQuantity += item.quantity;
+      cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity;
 
       });
 
       document.querySelector('.js-cart-quantity')
         .innerHTML = cartQuantity;
       console.log(cartQuantity);
+}
+
+document.querySelectorAll('.js-addtocart-listener')
+  .forEach((button) => {
+    button.addEventListener('click', () => {
+      const productId = button.dataset.productId;
+      addToCart(productId);
+      updateCartQuantity();
+
+      
+      
       
       console.log(cart);
     });
