@@ -35,6 +35,7 @@
 //   priceCents: 1899
 // }];
 import {cart} from '../data/cart.js';  //We use ../ to move out of the current folder and thhhen type the file part to find the import 
+import {products} from '../data/products.js';
 
 let productsHTML = '';
 
