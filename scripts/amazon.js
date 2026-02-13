@@ -37,6 +37,7 @@
 import {cart, addToCart} from '../data/cart.js';  //We use ../ to move out of the current folder and thhhen type the file part to find the import. We can import multiple files.  Can also be written as (import * as cartModule from (../data/cart.js))
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
+import { updateCartQuantity } from '../data/cart.js';
 
 let productsHTML = '';
 
@@ -97,18 +98,7 @@ console.log(productsHTML);
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-function updateCartQuantity () {
-  let cartQuantity = 0;
 
-      cart.forEach((cartItem) => {
-        cartQuantity += cartItem.quantity;
-
-      });
-
-      document.querySelector('.js-cart-quantity')
-        .innerHTML = cartQuantity;
-      console.log(cartQuantity);
-}
 
 document.querySelectorAll('.js-addtocart-listener')
   .forEach((button) => {
