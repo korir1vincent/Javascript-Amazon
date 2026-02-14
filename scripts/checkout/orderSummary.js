@@ -2,16 +2,17 @@ import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 // import { updateCartQuantity } from '../data/cart.js';
-import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
+// import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';   //It only exports the dayjs function thats why there's no use of {}
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js'
+import { renderPaymentSummary } from './paymentSummary.js';
 
-hello();
+// hello();
 
-const today = dayjs();  //Read dayjs() dcumentation
-const deliveryDate = today.add(7, 'days');
+// const today = dayjs();  //Read dayjs() dcumentation
+// const deliveryDate = today.add(7, 'days');
 
-console.log(deliveryDate.format('dddd, MMMM D')); 
+// console.log(deliveryDate.format('dddd, MMMM D')); 
 
 export function renderOrderSummary() {
 
@@ -138,10 +139,14 @@ export function renderOrderSummary() {
       link.addEventListener('click', () => {
         const productId= link.dataset.productId;
         removeFromCart(productId);
+
+
         const container = document.querySelector(`.js-cart-item-container-${productId}`
 
         );
         container.remove();  //Removes product from the page
+
+        renderPaymentSummary();
       });
     });
 
@@ -154,6 +159,8 @@ export function renderOrderSummary() {
           const {productId, deliveryOptionId} = element.dataset;  //This is the shorthand property
           updateDeliveryOption(productId, deliveryOptionId);
           renderOrderSummary();
+
+          renderPaymentSummary();
 
         });
       });
