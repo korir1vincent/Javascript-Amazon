@@ -71,3 +71,24 @@ export function updateCartQuantity () {
         .innerHTML = cartQuantity;
       console.log(cartQuantity);
 }
+
+
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  let matchingItem;
+
+      //Variable cart cannot be used unless you import from cart.js
+
+      cart.forEach((cartItem) => {
+        if (productId === cartItem.productId) {
+          matchingItem = cartItem;
+
+        }
+
+      });
+      
+      matchingItem.deliveryOptionId = deliveryOptionId;
+
+      saveToStorage();
+
+}

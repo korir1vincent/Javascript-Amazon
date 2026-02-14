@@ -1,4 +1,4 @@
-import {cart, removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, updateDeliveryOption} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 // import { updateCartQuantity } from '../data/cart.js';
@@ -39,13 +39,13 @@ cart.forEach((cartItem) => {
   });
 
   const today = dayjs();
-    const deliveryDate = today.add(
-      deliveryOption.deliveryDays, 
-      'days'
-    );
-    const dateString = deliveryDate.format('dddd, MMM D'
-      
-    );
+  const deliveryDate = today.add(
+    deliveryOption.deliveryDays, 
+    'days'
+  );
+  const dateString = deliveryDate.format('dddd, MMM D'
+    
+  );
 
   cartSummaryHTML += 
 
@@ -118,20 +118,20 @@ function deliveryOptionsHTML(matchingProduct, cartItem) {
       const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
       html +=
     `
-    <div class="delivery-option">
-              <input type="radio"
-                ${isChecked ? 'checked' : ''}
-                class="delivery-option-input"
-                name="delivery-option-${matchingProduct.id}">
-              <div>
-                <div class="delivery-option-date">
-                  ${dateString}
-                </div>
-                <div class="delivery-option-price">
-                  ${priceString} - Shipping
-                </div>
-              </div>
-            </div>
+        <div class="delivery-option js-delivery-option" data-product-id="${matchingProduct.id}" data-delivery-option-id="${deliveryOption.id}">
+          <input type="radio"
+          ${isChecked ? 'checked' : ''}
+          class="delivery-option-input"
+          name="delivery-option-${matchingProduct.id}">
+          <div>
+          <div class="delivery-option-date">
+            ${dateString}
+          </div>
+          <div class="delivery-option-price">
+            ${priceString} Shipping
+          </div>
+          </div>
+        </div>
     `
   });
   return html;
@@ -155,6 +155,15 @@ document.querySelectorAll('.js-delete-listener')
 
   // document.querySelector('.js-checkout-header')
   //   .innerHTML = updateCartQuantity(cartQuantity);
+
+  document.querySelectorAll('.js-delivery-option')
+    .forEach((element) => {
+      element.addEventListener('click', () => {
+        const {productId, deliveryOptionId} = element.dataset;  //This is the shorthand property
+        updateDeliveryOption(productId, deliveryOptionId);
+
+      });
+    });
 
 
 
