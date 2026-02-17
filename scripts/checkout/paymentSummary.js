@@ -26,7 +26,7 @@ export function renderPaymentSummary() {
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div class="update-cart-item-count">Items (3):</div>
             <div class="payment-summary-money">$${formatCurrency(productPriceCents)}
             </div>
           </div>
@@ -66,6 +66,8 @@ export function renderPaymentSummary() {
     .innerHTML = paymentSummaryHTML;
 
     // renderOrderSummary();
+    // document.querySelector('update-cart-item-count')
+    //   .innerHTML = cartItem.quantity;
 
 }
 

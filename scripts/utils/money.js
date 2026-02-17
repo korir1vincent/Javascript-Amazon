@@ -3,4 +3,4 @@ export function formatCurrency(priceCents) {
 
 }
 
-export default formatCurrency;  //We can just import tye name without {}  Can only be used to import one thing
+export default formatCurrency;  //We can just import the name without {}  Can only be used to import one thing
