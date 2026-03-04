@@ -12,7 +12,7 @@ import { loadProducts } from "../data/products.js";
 //   renderPaymentSummary();
 // }) //Promise 
 
-// ]);       We can give it an array of promises and it can run them all at the same time
+// ]);       We can give it an array of promises and it can run the,m all at the
 
 // import '../data/cart-class.js';
 // import '../data/backend-practise.js';
