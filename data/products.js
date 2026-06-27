@@ -122,9 +122,12 @@ export function loadProductsFetch() {
     console.log('Load products');
 
     
-  });
+  })/*.catch(() => {
+    console.log('Unexpected error occured. Please try again');
+  });*/
   return promise;
 }
+// loadProductsFetch();
 /*
 
 loadProductsFetch().then(() => {
@@ -147,11 +150,15 @@ export function loadProducts(fun) {
       console.log('Load products');
 
     fun();
-  });
 
-  xhr.open('GET', 'https://supersimplebackend.dev/products');
+    
+  });
+  
+
+  xhr.open('GET', 'https://.supersimplebackend.dev/products');
   xhr.send();
 }
+
 // export const products = [
 //   {
 //     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",

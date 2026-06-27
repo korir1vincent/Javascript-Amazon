@@ -19,6 +19,7 @@ import { loadProducts, loadProductsFetch } from "../data/products.js";
 
 async function loadPage() {
 
+
   await loadProductsFetch();
   
   renderOrderSummary();
@@ -49,4 +50,7 @@ loadPage()
 // */
 
 // //Promise.all();   Waits fpr one promise to finish so tat another can start
+
+
+
 
